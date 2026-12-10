@@ -3,7 +3,7 @@ package com.stockhub.model;
 import java.math.BigDecimal;
 
 public class Product {
-       private Long id;
+    private Long id;
     private String sku;
     private String name;
     private String description;
@@ -13,9 +13,7 @@ public class Product {
     private boolean active;
 
 
-    public Product(String sku, String name, String description,
-                   BigDecimal price, int quantity,
-                   int minimumStock) {
+    public Product(String sku, String name, String description, BigDecimal price, int quantity, int minimumStock) {
         this.sku = sku;
         this.name = name;
         this.description = description;
@@ -24,17 +22,21 @@ public class Product {
         this.minimumStock = minimumStock;
         this.active = true;
     }
+
     public Long getId() {
-        return this.id;
+        return id;
     }
+
     public String getSku() {
-        return this.sku;
+        return sku;
     }
+
     public String getName() {
-        return this.name;
+        return name;
     }
+
     public String getDescription() {
-        return this.description;
+        return description;
     }
 
     public BigDecimal getPrice() {
@@ -67,5 +69,25 @@ public class Product {
 
     public void setMinimumStock(int minimumStock) {
         this.minimumStock = minimumStock;
+    }
+
+    public void addStock(int amount) {
+        this.quantity += amount;
+    }
+
+    public void removeStock(int amount) {
+        this.quantity -= amount;
+    }
+
+    public boolean isLowStock() {
+        return quantity <= minimumStock;
+    }
+
+    public void activate() {
+        active = true;
+    }
+
+    public void deactivate() {
+        active = false;
     }
 }
